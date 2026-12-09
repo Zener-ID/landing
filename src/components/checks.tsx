@@ -21,7 +21,7 @@ function Tick({ children }: { children: ReactNode }) {
 function Panel({ children }: { children: ReactNode }) {
   return (
     <div className="relative isolate flex h-full items-center justify-center overflow-hidden rounded-3xl bg-brand-light p-6 sm:p-10">
-      <Grain tone="light" opacity={0.14} />
+      <Grain tone="light" />
       <div className="relative w-full max-w-[400px] rounded-2xl bg-white p-5 shadow-[0_24px_60px_-28px_rgba(6,48,43,0.4)] ring-1 ring-black/5">
         {children}
       </div>
