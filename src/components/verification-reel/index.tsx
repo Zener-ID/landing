@@ -76,7 +76,7 @@ export function VerificationReel({ people = PEOPLE }: { people?: Person[] }) {
       style={TIMINGS}
     >
       <div aria-hidden className="absolute inset-0">
-        <Grain tone="light" opacity={0.12} />
+        <Grain tone="light" />
 
         {/* The card in the middle stays put while faces slide through it. It runs down behind the globe, so the globe rests on it. */}
         <div className="absolute left-1/2 top-[8%] h-[56%] w-[calc(100%/5+4cqw)] -translate-x-1/2 rounded-t-[3cqw] bg-white shadow-[0_-12px_40px_-20px_rgba(6,48,43,0.25)]" />
