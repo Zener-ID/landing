@@ -10,7 +10,6 @@ import {
   Fingerprint,
   HandCoins,
   House,
-  LayoutDashboard,
   Mail,
   Menu,
   Radar,
@@ -26,7 +25,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Wordmark } from "@/components/logo";
-import { CONTACT_HREF, DASHBOARD_URL, SIGN_IN_HREF, SIGN_UP_HREF } from "@/lib/site";
+import { CONTACT_HREF, SIGN_IN_HREF, SIGN_UP_HREF } from "@/lib/site";
 
 type MenuItem = { icon: LucideIcon; label: string; text: string; href: string };
 type NavEntry = { label: string; href?: string; items?: MenuItem[] };
@@ -72,27 +71,7 @@ const NAV: NavEntry[] = [
   { label: "How it works", href: "/#how-it-works" },
 ];
 
-/**
- * Whether this browser is signed in to the dashboard, asked of this site's
- * /api/auth/session once the page has loaded. Signed out until it answers.
- */
-function useSignedIn() {
-  const [signedIn, setSignedIn] = useState(false);
-  useEffect(() => {
-    let live = true;
-    fetch("/api/auth/session", { cache: "no-store" })
-      .then((response) => response.json() as Promise<{ signedIn?: boolean }>)
-      .then((answer) => live && setSignedIn(answer.signedIn === true))
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
-  return signedIn;
-}
-
 export function Header() {
-  const signedIn = useSignedIn();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
@@ -170,30 +149,18 @@ export function Header() {
         </div>
 
         <div className="hidden items-center gap-6 lg:flex">
-          {signedIn ? (
-            <a
-              href={DASHBOARD_URL}
-              className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-brand-deep px-5 text-[15px] font-semibold text-white transition-colors hover:bg-brand"
-            >
-              <LayoutDashboard className="size-4" aria-hidden />
-              Go to dashboard
-            </a>
-          ) : (
-            <>
-              <a href={CONTACT_HREF} className="text-[15px] text-ink transition-colors hover:text-brand">
-                Contact sales
-              </a>
-              <a href={SIGN_IN_HREF} className="text-[15px] text-ink transition-colors hover:text-brand">
-                Log in
-              </a>
-              <a
-                href={SIGN_UP_HREF}
-                className="inline-flex h-11 items-center rounded-[10px] bg-brand-deep px-5 text-[15px] font-semibold text-white transition-colors hover:bg-brand"
-              >
-                Get started
-              </a>
-            </>
-          )}
+          <a href={CONTACT_HREF} className="text-[15px] text-ink transition-colors hover:text-brand">
+            Contact sales
+          </a>
+          <a href={SIGN_IN_HREF} className="text-[15px] text-ink transition-colors hover:text-brand">
+            Log in
+          </a>
+          <a
+            href={SIGN_UP_HREF}
+            className="inline-flex h-11 items-center rounded-[10px] bg-brand-deep px-5 text-[15px] font-semibold text-white transition-colors hover:bg-brand"
+          >
+            Get started
+          </a>
         </div>
 
         <button
@@ -272,30 +239,20 @@ export function Header() {
                 ),
               )}
             </nav>
-            {signedIn ? (
+            <div className="mt-5 grid grid-cols-2 gap-3">
               <a
-                href={DASHBOARD_URL}
-                className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-brand-deep text-[15px] font-semibold text-white"
+                href={SIGN_IN_HREF}
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-line text-[15px] font-medium text-ink"
               >
-                <LayoutDashboard className="size-4" aria-hidden />
-                Go to dashboard
+                Log in
               </a>
-            ) : (
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                <a
-                  href={SIGN_IN_HREF}
-                  className="inline-flex h-12 items-center justify-center rounded-lg border border-line text-[15px] font-medium text-ink"
-                >
-                  Log in
-                </a>
-                <a
-                  href={SIGN_UP_HREF}
-                  className="inline-flex h-12 items-center justify-center rounded-[10px] bg-brand-deep text-[15px] font-semibold text-white"
-                >
-                  Get started
-                </a>
-              </div>
-            )}
+              <a
+                href={SIGN_UP_HREF}
+                className="inline-flex h-12 items-center justify-center rounded-[10px] bg-brand-deep text-[15px] font-semibold text-white"
+              >
+                Get started
+              </a>
+            </div>
           </div>
         </div>
       )}
