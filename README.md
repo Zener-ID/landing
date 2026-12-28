@@ -15,13 +15,12 @@ npm run build
 - `src/components/footer.tsx`: closing call to action and the full footer
 - `src/components/verification-reel/`: the hero animation. Faces and countries are in `people.ts` (Unsplash photos, made-up names).
 - `src/lib/site.ts`: product name, URLs, contact email
-- `src/lib/session.ts`, `src/lib/auth-form.ts`: session cookie and backend calls
 
 Brand tokens are in `src/app/globals.css`. Headings use Manrope, body text uses Inter.
 
-## Connecting the backend
+## Settings
 
-Set these in `.env.local`:
+Optional, in `.env.local`:
 
 - `NEXT_PUBLIC_DASHBOARD_URL`: where people log in and sign up (default `https://dashboard.zenerid.com`)
 
